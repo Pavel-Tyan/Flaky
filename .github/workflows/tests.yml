@@ -19,6 +19,8 @@ jobs:
   test:
     name: Vitest + Allure
     runs-on: ubuntu-latest
+    outputs:
+      tests: ${{ steps.tests.outcome }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -68,15 +70,10 @@ jobs:
           retention-days: 14
 
       - name: Upload GitHub Pages artifact
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: ${{ always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
         uses: actions/upload-pages-artifact@v5
         with:
           path: allure-report
-
-      # Возвращаем красный статус job после того, как отчёт уже сохранён.
-      - name: Fail job when tests failed
-        if: steps.tests.outcome == 'failure'
-        run: exit 1
 
   deploy:
     name: Deploy Allure Report to GitHub Pages
@@ -97,3 +94,15 @@ jobs:
           echo "### Allure report" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "Отчёт доступен по ссылке: ${{ steps.deployment.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"
+
+  gate:
+    name: Test gate
+    needs: [test]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail workflow if tests failed
+        if: needs.test.outputs.tests == 'failure'
+        run: |
+          echo "::error::Component tests failed. See the Vitest + Allure job and Allure report."
+          exit 1

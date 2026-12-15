@@ -6,7 +6,7 @@ import { TodoList } from './components/TodoList.tsx'
 import type { Todo, TodoFilter } from './types.ts'
 
 const EMPTY_MESSAGES: Record<TodoFilter, string> = {
-  all: 'Задач пока нет — добавьте первую.',
+  all: 'Задач пока нет — добавьте первую!',
   active: 'Нет активных задач.',
   completed: 'Нет выполненных задач.',
 }
