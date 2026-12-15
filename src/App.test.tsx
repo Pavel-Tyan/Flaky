@@ -81,6 +81,7 @@ describe('Todo List', () => {
       feature: 'TodoApp',
       story: 'Добавление и удаление задачи',
       severity: 'critical',
+      smoke: true,
     })
 
     const { container } = await render(<App />)
