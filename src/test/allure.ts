@@ -8,6 +8,7 @@ type Annotation = {
   severity: Severity
   flaky?: boolean
   smoke?: boolean
+  quarantine?: boolean
 }
 
 export async function annotate({
@@ -16,6 +17,7 @@ export async function annotate({
   severity,
   flaky = false,
   smoke = false,
+  quarantine = false,
 }: Annotation): Promise<void> {
   await allure.epic('Todo List')
   await allure.feature(feature)
@@ -25,6 +27,9 @@ export async function annotate({
   const tags = ['component', 'ui', flaky ? 'flaky' : 'stable']
   if (smoke) {
     tags.push('smoke')
+  }
+  if (quarantine) {
+    tags.push('quarantine')
   }
   await allure.tags(...tags)
 }
