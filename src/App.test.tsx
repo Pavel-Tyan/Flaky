@@ -105,6 +105,7 @@ describe('Todo List', () => {
       story: 'Переключение статуса задачи',
       severity: 'critical',
       flaky: true,
+      quarantine: true,
     })
 
     const { container } = await render(<App />)

@@ -20,6 +20,12 @@ export default defineConfig({
       expand: true,
     },
     {
+      name: 'Quarantine',
+      matchers: { labels: { tag: 'quarantine' } },
+      groupByMessage: false,
+      expand: true,
+    },
+    {
       name: 'Flaky tests',
       matchers: { flaky: true },
       groupBy: ['flaky'],
