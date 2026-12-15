@@ -14,6 +14,12 @@ export default defineConfig({
   },
   categories: [
     {
+      name: 'Smoke tests',
+      matchers: { labels: { tag: 'smoke' } },
+      groupByMessage: false,
+      expand: true,
+    },
+    {
       name: 'Flaky tests',
       matchers: { flaky: true },
       groupBy: ['flaky'],
