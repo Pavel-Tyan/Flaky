@@ -1,0 +1,8 @@
+node_modules
+dist
+coverage
+allure-results
+allure-report
+history.jsonl
+*.local
+.DS_Store

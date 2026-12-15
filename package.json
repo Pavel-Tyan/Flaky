@@ -1,0 +1,42 @@
+{
+  "name": "todo-list-allure",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "clean:allure": "node -e \"require('node:fs').rmSync('allure-results', { recursive: true, force: true })\"",
+    "test": "npm run clean:allure && vitest run",
+    "test:watch": "npm run clean:allure && vitest",
+    "allure:generate": "allure generate ./allure-results --output ./allure-report --clean",
+    "allure:open": "allure open ./allure-report"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "overrides": {
+    "vite": {
+      "rollup": "$rollup"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "allure": "^3.34.1",
+    "allure-js-commons": "^3.16.0",
+    "allure-vitest": "^3.16.0",
+    "jsdom": "^31.3.0",
+    "rollup": "npm:@rollup/wasm-node@^4.71.1",
+    "typescript": "~6.0.3",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12"
+  }
+}
